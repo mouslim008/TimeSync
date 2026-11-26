@@ -1,0 +1,114 @@
+﻿###############################################################################
+# CD Pipeline – Microsoft IIS Priority
+# Triggers: push to master (Automatic) OR tags OR manual dispatch
+# Steps: 1. Build IIS Packages (Priority)
+#        2. Build Docker images (Optional/Secondary)
+###############################################################################
+
+name: CD – Release (IIS Priority)
+
+on:
+  push:
+    branches: [main, master]
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+env:
+  REGISTRY: ghcr.io
+  DOTNET_VERSION: "10.0.x"
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  # ────────────────────────── JOB 1 : IIS (PRIORITY FOR INTRANET) ──────────────
+  build-iis:
+    name: Build IIS Packages (Intranet)
+    runs-on: windows-latest
+    strategy:
+      matrix:
+        include:
+          - name: FrontalService
+            project: MyTimesheetPlatform.Services.FrontalService/MyTimesheetPlatform.Services.FrontalService.csproj
+          - name: LateralService
+            project: MyTimesheetPlatform.Services.LateralService/MyTimesheetPlatform.Services.LateralService.csproj
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: ${{ env.DOTNET_VERSION }}
+
+      - name: Restore dependencies
+        run: dotnet restore ${{ matrix.project }}
+
+      - name: Publish for IIS (win-x64)
+        run: |
+          dotnet publish ${{ matrix.project }} `
+            -c Release `
+            -o ./publish/${{ matrix.name }} `
+            --runtime win-x64 `
+            --self-contained false
+
+      - name: Zip IIS Artifacts
+        shell: pwsh
+        run: |
+          Compress-Archive -Path ./publish/${{ matrix.name }}/* -DestinationPath ./${{ matrix.name }}_IIS_Package.zip
+
+      - name: Upload IIS Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.name }}_IIS_Package
+          path: ./${{ matrix.name }}_IIS_Package.zip
+          retention-days: 7
+
+  # ────────────────────────── JOB 2 : DOCKER (SECONDARY / CLOUD) ────────────────
+  build-docker:
+    name: Build & Push Docker (Secondary)
+    needs: build-iis
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - service: frontal-service
+            dockerfile: MyTimesheetPlatform.Services.FrontalService/Dockerfile
+          - service: lateral-service
+            dockerfile: MyTimesheetPlatform.Services.LateralService/Dockerfile
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Docker metadata
+        id: meta
+        uses: docker/metadata-action@v5
+        with:
+          images: ${{ env.REGISTRY }}/${{ github.repository }}/${{ matrix.service }}
+          tags: |
+            type=raw,value=latest
+            type=sha,prefix=
+
+      - name: Login to GHCR
+        uses: docker/login-action@v3
+        with:
+          registry: ${{ env.REGISTRY }}
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build & push Docker images
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: ${{ matrix.dockerfile }}
+          push: true
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}

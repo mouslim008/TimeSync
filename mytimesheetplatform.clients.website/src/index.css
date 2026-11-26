@@ -1,0 +1,181 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --primary: #3b82f6;
+  --secondary: #1e293b;
+  --accent: #10b981;
+  --background: #f8fafc;
+  --text-primary: #1e293b;
+  --text-secondary: #475569;
+  --text-accent: #3b82f6;
+  --text-highlight: #eab308;
+}
+
+.dark {
+  --background: #0f172a;
+  --secondary: #f1f5f9;
+  --text-primary: #ffffff;
+  --text-secondary: #93c5fd;
+  --text-accent: #60a5fa;
+  --text-highlight: #fde047;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: var(--background);
+  color: var(--text-primary);
+}
+
+.dark body {
+  background-color: var(--background);
+}
+
+.dark h1, .dark h2, .dark h3, .dark h4, .dark h5, .dark h6 {
+  color: var(--text-primary);
+}
+
+.dark p, .dark span, .dark div {
+  color: var(--text-primary);
+}
+
+.dark a {
+  color: var(--text-accent);
+}
+
+/* Dark mode: keep existing utility class names readable */
+.dark .text-secondary {
+  color: var(--text-secondary) !important;
+}
+
+.dark .text-gray-500 {
+  color: var(--text-secondary) !important;
+}
+
+.dark .text-gray-400 {
+  color: var(--text-secondary) !important;
+}
+
+.dark .text-gray-300 {
+  color: var(--text-secondary) !important;
+}
+
+.dark .text-gray-700 {
+  color: var(--text-primary) !important;
+}
+
+.dark .text-gray-900 {
+  color: var(--text-primary) !important;
+}
+
+/* Yellow highlight class for important text */
+.text-highlight {
+    color: var(--text-highlight);
+}
+
+.dark .text-highlight {
+    color: var(--text-highlight) !important;
+}
+
+.dark .border-gray-100 {
+  border-color: rgba(148, 163, 184, 0.2) !important;
+}
+
+.dark .border-gray-200\/50 {
+  border-color: rgba(148, 163, 184, 0.25) !important;
+}
+
+.dark .border-gray-200 {
+  border-color: rgba(148, 163, 184, 0.3) !important;
+}
+
+.dark .bg-gray-50 {
+  background-color: rgba(30, 41, 59, 0.8) !important;
+}
+
+.dark .glass {
+  background: rgba(15, 23, 42, 0.82);
+  border: 1px solid rgba(148, 163, 184, 0.15);
+}
+
+.dark .bg-white {
+  background-color: #1e293b !important;
+}
+
+
+.dark .bg-slate-100 {
+    background-color: #0f172a !important;
+}
+
+.glass {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+/* Modern 2026 UI gradients */
+.gradient-primary {
+  background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+
+}
+
+.gradient-accent {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+}
+
+/* Thin, minimal scrollbars (Firefox) */
+.main-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(148, 163, 184, 0.45) transparent;
+}
+
+.sidebar-scroll {
+  scrollbar-width: none;
+}
+
+.dark .main-scroll {
+  scrollbar-color: rgba(100, 116, 139, 0.5) transparent;
+}
+
+/* WebKit / Chromium / Edge — slim pill thumb, no chunky track */
+.main-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.sidebar-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.main-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.main-scroll::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.42);
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+.main-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 116, 139, 0.55);
+  background-clip: padding-box;
+}
+
+.dark .main-scroll::-webkit-scrollbar-thumb {
+  background: rgba(71, 85, 105, 0.65);
+  background-clip: padding-box;
+}
+
+.dark .main-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.45);
+  background-clip: padding-box;
+}

@@ -1,0 +1,181 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="0" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="OperationSucceeded" xml:space="preserve">
+    <value>L'opération a réussi.</value>
+  </data>
+  <data name="InvalidCredentials" xml:space="preserve">
+    <value>Identifiants invalides.</value>
+  </data>
+  <data name="EmailAlreadyInUse" xml:space="preserve">
+    <value>Cet email est déjà utilisé.</value>
+  </data>
+  <data name="UserNotFound" xml:space="preserve">
+    <value>Utilisateur non trouvé.</value>
+  </data>
+  <data name="RoleNotFound" xml:space="preserve">
+    <value>Rôle non trouvé.</value>
+  </data>
+  <data name="InternalServerError" xml:space="preserve">
+    <value>Une erreur interne du serveur est survenue.</value>
+  </data>
+  <data name="ValidationFailed" xml:space="preserve">
+    <value>La validation a échoué.</value>
+  </data>
+  <data name="UnauthorizedAccess" xml:space="preserve">
+    <value>Accès non autorisé.</value>
+  </data>
+  <data name="RequestRequired" xml:space="preserve">
+    <value>La requête est requise.</value>
+  </data>
+  <data name="CallerIdRequired" xml:space="preserve">
+    <value>Le CallerId est requis.</value>
+  </data>
+  <data name="InvalidPassword" xml:space="preserve">
+    <value>Le mot de passe ne respecte pas les exigences.</value>
+  </data>
+  <data name="RoleNameAlreadyInUse" xml:space="preserve">
+    <value>Un rôle avec ce nom existe déjà.</value>
+  </data>
+  <data name="FeatureNotFound" xml:space="preserve">
+    <value>Fonctionnalité non trouvée.</value>
+  </data>
+  <data name="FeatureNameAlreadyInUse" xml:space="preserve">
+    <value>Une fonctionnalité avec ce nom existe déjà.</value>
+  </data>
+  <data name="FeatureCodeAlreadyInUse" xml:space="preserve">
+    <value>Une fonctionnalité avec ce code existe déjà.</value>
+  </data>
+  <data name="EmailAndTokenRequired" xml:space="preserve">
+    <value>L'email et le jeton sont requis.</value>
+  </data>
+  <data name="InvalidEmailOrToken" xml:space="preserve">
+    <value>Email ou jeton de confirmation invalide.</value>
+  </data>
+  <data name="InvalidCallerId" xml:space="preserve">
+    <value>ID de l'appelant invalide.</value>
+  </data>
+  <data name="IncorrectCurrentPassword" xml:space="preserve">
+    <value>Mot de passe actuel incorrect.</value>
+  </data>
+  <data name="PasswordEmpty" xml:space="preserve">
+    <value>Le mot de passe ne peut pas être vide.</value>
+  </data>
+  <data name="PasswordTooShort" xml:space="preserve">
+    <value>Le mot de passe doit comporter au moins 8 caractères.</value>
+  </data>
+  <data name="PasswordNeedsDigit" xml:space="preserve">
+    <value>Le mot de passe doit contenir au moins un chiffre.</value>
+  </data>
+  <data name="PasswordNeedsUpper" xml:space="preserve">
+    <value>Le mot de passe doit contenir au moins une lettre majuscule.</value>
+  </data>
+  <data name="PasswordNeedsLower" xml:space="preserve">
+    <value>Le mot de passe doit contenir au moins une lettre minuscule.</value>
+  </data>
+  <data name="PasswordNeedsSpecial" xml:space="preserve">
+    <value>Le mot de passe doit contenir au moins un caractère spécial.</value>
+  </data>
+  <data name="EmailConfirmedSuccessfully" xml:space="preserve">
+    <value>E-mail confirmé avec succès.</value>
+  </data>
+  <data name="InvalidToken" xml:space="preserve">
+    <value>Jeton invalide.</value>
+  </data>
+  <data name="InvalidTokenClaims" xml:space="preserve">
+    <value>Revendications du jeton invalides.</value>
+  </data>
+  <data name="InvalidOrExpiredRefreshToken" xml:space="preserve">
+    <value>Jeton de rafraîchissement invalide ou expiré.</value>
+  </data>
+  <data name="AccountInactive" xml:space="preserve">
+    <value>Ce compte est inactif.</value>
+  </data>
+  <data name="AccountLocked" xml:space="preserve">
+    <value>Compte verrouillé. Réessayez après {0}.</value>
+  </data>
+  <data name="EmailRequired" xml:space="preserve">
+    <value>L’email est requis.</value>
+  </data>
+  <data name="InvalidEmailFormat" xml:space="preserve">
+    <value>Format d’email invalide.</value>
+  </data>
+  <data name="RoleNameRequired" xml:space="preserve">
+    <value>Le nom du rôle est requis.</value>
+  </data>
+  <data name="FeatureCodeRequired" xml:space="preserve">
+    <value>Le code de la fonctionnalité est requis.</value>
+  </data>
+  <data name="EmailConfirmationRequired" xml:space="preserve">
+    <value>Veuillez confirmer votre e-mail avant de vous connecter.</value>
+  </data>
+  <data name="ResetLinkSent" xml:space="preserve">
+    <value>Lien de réinitialisation envoyé si l’e-mail existe.</value>
+  </data>
+  <data name="PasswordsDoNotMatch" xml:space="preserve">
+    <value>Les mot de passe ne correspondent pas.</value>
+  </data>
+  <data name="SecurityNotification_PasswordReset_Subject" xml:space="preserve">
+    <value>Notification de sécurité : Réinitialisation de mot de passe</value>
+  </data>
+  <data name="SecurityNotification_PasswordReset_Body" xml:space="preserve">
+    <value>Bonjour {0}, votre mot de passe a été réinitialisé par un administrateur. Pour des raisons de sécurité, vous devrez le modifier lors de votre prochaine connexion.</value>
+  </data>
+</root>

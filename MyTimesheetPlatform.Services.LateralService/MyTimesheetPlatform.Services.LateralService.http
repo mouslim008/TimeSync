@@ -1,0 +1,6 @@
+﻿@MyTimesheetPlatform.Services.LateralService_HostAddress = http://localhost:5081
+
+GET {{MyTimesheetPlatform.Services.LateralService_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

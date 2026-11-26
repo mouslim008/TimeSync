@@ -1,0 +1,64 @@
+﻿###############################################################################
+# CI Pipeline – MyTimesheetPlatform
+# Triggers: push & PR on main / develop
+# Steps: restore ▸ build ▸ test
+###############################################################################
+
+name: CI – Build & Test
+
+on:
+  push:
+    branches: [main, master, develop]
+  pull_request:
+    branches: [main, master, develop]
+
+env:
+  DOTNET_VERSION: "10.0.x"
+  SOLUTION_FILE: "MyTimesheetPlatform.slnx"
+
+jobs:
+  # ─────────────────────────── BUILD & TEST ──────────────────────────
+  build:
+    name:  Build & Test
+    runs-on: ubuntu-latest
+
+    steps:
+      # ── Checkout ──
+      - name:  Checkout repository
+        uses: actions/checkout@v4
+
+      # ── .NET SDK ──
+      - name:  Setup .NET ${{ env.DOTNET_VERSION }}
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: ${{ env.DOTNET_VERSION }}
+
+      # ── Cache NuGet packages ──
+      - name:  Cache NuGet packages
+        uses: actions/cache@v4
+        with:
+          path: ~/.nuget/packages
+          key: ${{ runner.os }}-nuget-${{ hashFiles('**/*.csproj') }}
+          restore-keys: |
+            ${{ runner.os }}-nuget-
+
+      # ── Restore ──
+      - name:  Restore dependencies
+        run: dotnet restore ${{ env.SOLUTION_FILE }}
+
+      # ── Build ──
+      - name:  Build solution
+        run: dotnet build ${{ env.SOLUTION_FILE }} --no-restore --configuration Release
+
+      # ── Tests ──
+      - name:  Run tests
+        run: dotnet test ${{ env.SOLUTION_FILE }} --no-build --configuration Release --verbosity normal --logger "trx;LogFileName=test-results.trx" --collect:"XPlat Code Coverage"
+
+      # ── Upload test results ──
+      - name:  Upload test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-results
+          path: "**/TestResults/**"
+          retention-days: 30

@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);1591</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\MyTimesheetPlatform.Infrastructures.Management\MyTimesheetPlatform.Infrastructures.Management.csproj" />
+    <ProjectReference Include="..\MyTimesheetPlatform.Domains.Management\MyTimesheetPlatform.Domains.Management.csproj" />
+    <ProjectReference Include="..\MyTimesheetPlatform.Domains.Common\MyTimesheetPlatform.Domains.Common.csproj" />
+    <ProjectReference Include="..\MyTimesheetPlatform.Common\MyTimesheetPlatform.Common.csproj" />
+    <ProjectReference Include="..\MyTimesheetPlatform.ServiceEngines.Common\MyTimesheetPlatform.ServiceEngines.Common.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+</Project>

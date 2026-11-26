@@ -1,0 +1,53 @@
+﻿services:
+  mssql-db:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: mssql-db
+    environment:
+      - ACCEPT_EULA=Y
+      - MSSQL_SA_PASSWORD=9kV#nN5*d!P2mG8$sT1^w
+    ports:
+      - "1433:1433"
+    healthcheck:
+      test: ["CMD", "/opt/mssql-tools18/bin/sqlcmd", "-S", "localhost", "-U", "sa", "-P", "9kV#nN5*d!P2mG8$sT1^w", "-C", "-Q", "SELECT 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+  redis:
+    image: redis:latest
+    container_name: redis
+    ports:
+      - "6379:6379"
+
+  frontal-service:
+    build:
+      context: .
+      dockerfile: MyTimesheetPlatform.Services.FrontalService/Dockerfile
+    container_name: frontal-service
+    depends_on:
+      mssql-db:
+        condition: service_healthy
+      redis:
+        condition: service_started
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ConnectionStrings__DefaultConnection=Server=mssql-db;Database=CorporateDb;User Id=sa;Password=9kV#nN5*d!P2mG8$sT1^w;TrustServerCertificate=True
+      - Redis__ConnectionString=redis:6379
+    ports:
+      - "5000:8080"
+
+  lateral-service:
+    build:
+      context: .
+      dockerfile: MyTimesheetPlatform.Services.LateralService/Dockerfile
+    container_name: lateral-service
+    depends_on:
+      mssql-db:
+        condition: service_healthy
+      redis:
+        condition: service_started
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ConnectionStrings__DefaultConnection=Server=mssql-db;Database=CorporateDb;User Id=sa;Password=9kV#nN5*d!P2mG8$sT1^w;TrustServerCertificate=True
+      - Redis__ConnectionString=redis:6379
+    ports:
+      - "5001:8080"

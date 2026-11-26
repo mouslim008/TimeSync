@@ -1,0 +1,19 @@
+﻿## Ignore files not needed in Docker build context
+**/.git
+**/.vs
+**/.vscode
+**/.idea
+**/bin
+**/obj
+**/node_modules
+**/.gitignore
+**/.gitattributes
+**/docker-compose*.yml
+**/*.md
+**/*.user
+**/*.sln.docstates
+**/build_errors.txt
+**/build_output.txt
+**/TestResults
+**/Websites
+**/TemplateTest

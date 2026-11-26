@@ -1,0 +1,39 @@
+<Solution>
+  <Folder Name="/Clients/">
+    <Project Path="MyTimesheetPlatform.Clients.WebSite/mytimesheetplatform.clients.website.esproj">
+      <Build />
+      <Deploy />
+    </Project>
+  </Folder>
+  <Folder Name="/Common/">
+    <Project Path="MyTimesheetPlatform.Common/MyTimesheetPlatform.Common.csproj" />
+  </Folder>
+  <Folder Name="/Contexts/">
+    <Project Path="MyTimesheetPlatform.Contexts.Management/MyTimesheetPlatform.Contexts.Management.csproj" />
+  </Folder>
+  <Folder Name="/Domains/">
+    <Project Path="MyTimesheetPlatform.Domains.Common/MyTimesheetPlatform.Domains.Common.csproj" />
+    <Project Path="MyTimesheetPlatform.Domains.Management/MyTimesheetPlatform.Domains.Management.csproj" />
+  </Folder>
+  <Folder Name="/Infrastructures/">
+    <Project Path="MyTimesheetPlatform.Infrastructures.Common/MyTimesheetPlatform.Infrastructures.Common.csproj" />
+    <Project Path="MyTimesheetPlatform.Infrastructures.Management/MyTimesheetPlatform.Infrastructures.Management.csproj" />
+  </Folder>
+  <Folder Name="/ServiceEngines/">
+    <Project Path="MyTimesheetPlatform.ServiceEngines.Common/MyTimesheetPlatform.ServiceEngines.Common.csproj" />
+    <Project Path="MyTimesheetPlatform.ServiceEngines.Management/MyTimesheetPlatform.ServiceEngines.Management.csproj" />
+  </Folder>
+  <Folder Name="/Services/" />
+  <Folder Name="/Services/Common/">
+    <Project Path="MyTimesheetPlatform.Services.Common/MyTimesheetPlatform.Services.Common.csproj" />
+  </Folder>
+  <Folder Name="/Services/GatewayServices/">
+    <Project Path="MyTimesheetPlatform.Services.FrontalService/MyTimesheetPlatform.Services.FrontalService.csproj" />
+    <Project Path="MyTimesheetPlatform.Services.LateralService/MyTimesheetPlatform.Services.LateralService.csproj" />
+  </Folder>
+  <Folder Name="/Tests/">
+    <Project Path="MyTimesheetPlatform.Tests.Architecture/MyTimesheetPlatform.Tests.Architecture.csproj" />
+    <Project Path="MyTimesheetPlatform.Tests.Integration/MyTimesheetPlatform.Tests.Integration.csproj" />
+    <Project Path="MyTimesheetPlatform.Tests.Unit/MyTimesheetPlatform.Tests.Unit.csproj" />
+  </Folder>
+</Solution>
